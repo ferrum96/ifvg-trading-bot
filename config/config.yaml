@@ -1,0 +1,101 @@
+# =====================================================================
+#  BingX IFVG bot — основной конфиг
+#  API-ключи здесь НЕ хранятся: только в переменных окружения / .env
+# =====================================================================
+
+mode:
+  # Режим по умолчанию для `python main.py run` (backtest | paper | demo | live).
+  # Можно переопределить флагом --mode.
+  default: paper
+  # ГЛАВНЫЙ ПРЕДОХРАНИТЕЛЬ. Пока false — реальные ордера на основном счёте
+  # BingX НЕ отправляются ни при каких условиях. Для live дополнительно нужен
+  # CLI-флаг --live (двойное подтверждение).
+  live_trading: false
+
+exchange:
+  name: bingx
+  market_type: swap          # USDT-M perpetual futures
+  margin_mode: isolated      # isolated | cross
+  position_mode: oneway      # бот рассчитан на one-way режим позиций
+  request_timeout_ms: 20000
+
+symbols:
+  # Ручной список пар (формат ccxt: BASE/USDT:USDT)
+  list:
+    - BTC/USDT:USDT
+    - ETH/USDT:USDT
+    - SOL/USDT:USDT
+  # Авто-выбор пар через API BingX (24h тикеры). Если enabled=true —
+  # список выше заменяется результатом авто-выбора.
+  auto_select:
+    enabled: false
+    top_n: 5
+    rank_by: volume          # volume | volatility | volume_volatility
+    min_quote_volume: 50000000   # минимальный 24h оборот, USDT
+    exclude: [ ]             # например: [ "PEPE/USDT:USDT" ]
+
+timeframes:
+  ltf: 15m                   # торговый ТФ: 5m или 15m
+  htf: 4h                    # старший ТФ тренда: 1h или 4h
+
+strategy:
+  swing_length: 5            # свинг = экстремум окна [i-N, i+N]; подтверждается через N баров
+  htf_swing_length: 3        # то же для старшего ТФ
+  trend_mode: structure_ema  # structure | ema | structure_ema
+  htf_ema_length: 50
+  allow_neutral_trend: false # торговать ли при нейтральном тренде (не рекомендуется)
+
+  # Ликвидность / sweep
+  sweep_valid_bars: 20       # сколько баров после sweep ждём инверсию FVG
+  max_liquidity_levels: 50   # сколько несснятых свинг-уровней хранить
+
+  # FVG
+  fvg_min_size_atr: 0.10     # мин. размер FVG в долях ATR (фильтр микро-гэпов)
+  fvg_lookback_before_sweep: 30  # FVG должен сформироваться не раньше, чем за N баров до sweep
+  fvg_max_age: 60            # FVG старше N баров удаляется
+
+  atr_length: 14
+
+  # Стоп-лосс: за экстремум с момента sweep (хай для шорта / лоу для лонга) + буфер
+  sl_buffer_mode: atr        # atr | percent
+  sl_buffer_atr: 0.10
+  sl_buffer_pct: 0.05        # % от цены, если sl_buffer_mode=percent
+  max_sl_pct: 3.0            # если стоп дальше N% от входа — сделку пропускаем
+
+  # Тейк-профит: ближайшая ликвидность (несснятый свинг-лоу/хай, equal lows/highs)
+  tp_mode: nearest           # nearest | equal_first
+  equal_tolerance_atr: 0.10  # допуск для equal highs/lows (в ATR)
+  tp_offset_atr: 0.0         # TP ставится на N*ATR раньше уровня (front-run), 0 = ровно на уровень
+
+  min_rr: 1.8                # фильтр R:R — сделки с RR < 1.8 пропускаются
+
+risk:
+  risk_per_trade_pct: 0.5    # риск на сделку, % от equity
+  max_leverage: 5            # верхний предел плеча (и для расчёта номинала, и для set_leverage)
+  max_open_positions: 3
+  max_daily_loss_pct: 3.0    # дневной убыток (от equity на начало суток UTC) → стоп новых входов до след. суток
+  max_position_notional_usdt: 0   # 0 = без доп. лимита
+  one_position_per_symbol: true
+
+backtest:
+  days: 90                   # глубина истории (BingX отдаёт ограниченную историю мелких ТФ)
+  initial_equity: 10000
+  taker_fee_pct: 0.05        # комиссия BingX taker (за сторону)
+  slippage_pct: 0.02         # проскальзывание на вход/стоп (за сторону)
+  same_bar_sl_tp: sl         # если SL и TP задеты одной свечой: sl (консервативно) | tp
+  output_dir: reports
+
+paper:
+  initial_equity: 10000
+  state_file: data/paper_state.json
+
+live:
+  poll_seconds: 10           # как часто проверять закрытие свечи
+  candle_close_delay_sec: 5  # задержка после закрытия свечи перед запросом
+  history_bars_ltf: 600
+  history_bars_htf: 300
+  state_file: data/live_state.json
+
+logging:
+  level: INFO
+  dir: logs

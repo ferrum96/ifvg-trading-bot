@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "trades": 33,
+    "winrate_pct": 18.181818181818183,
+    "profit_factor": 0.38723487749190905,
+    "net_profit": -993.3015838719111,
+    "return_pct": -9.933015838719106,
+    "max_drawdown_pct": -10.52715331770508,
+    "sharpe_daily_ann": -3.829084421966836,
+    "avg_r": -0.6271488473865308,
+    "total_r": -20.695911963755517,
+    "best_r": 3.6867830068487084,
+    "worst_r": -1.8143925649140085,
+    "fees_paid": 334.50917207689537,
+    "long_trades": 9,
+    "short_trades": 24,
+    "final_equity": 9006.698416128089
+  },
+  "skipped": {
+    "skip_rr": 115,
+    "skip_sl_too_wide": 3
+  }
+}

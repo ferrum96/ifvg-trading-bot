@@ -1,0 +1,18 @@
+[
+  "tests/test_detectors.py::test_backtest_tp_trade_with_fees",
+  "tests/test_detectors.py::test_bullish_and_bearish_fvg",
+  "tests/test_detectors.py::test_drop_unclosed_and_rank",
+  "tests/test_detectors.py::test_find_target_nearest_and_equal",
+  "tests/test_detectors.py::test_fvg_min_size_filter_and_inversion_by_close",
+  "tests/test_detectors.py::test_htf_alignment_no_lookahead",
+  "tests/test_detectors.py::test_ifvg_filtered_by_trend_and_rr",
+  "tests/test_detectors.py::test_ifvg_long_mirror",
+  "tests/test_detectors.py::test_ifvg_short_signal_full_chain",
+  "tests/test_detectors.py::test_pivot_confirmed_only_after_n_bars",
+  "tests/test_detectors.py::test_pivot_low_and_ties_on_right_rejected",
+  "tests/test_detectors.py::test_position_size_risk_and_leverage_cap",
+  "tests/test_detectors.py::test_risk_manager_daily_stop_and_limits",
+  "tests/test_detectors.py::test_signal_dataclass_roundtrip",
+  "tests/test_detectors.py::test_structure_trend_up_down",
+  "tests/test_detectors.py::test_sweep_requires_close_back"
+]
